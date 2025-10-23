@@ -1,0 +1,235 @@
+/* --- NEW --- */
+/* Ensures html and body are full height */
+html {
+    height: 100%;
+}
+
+/* General Body Styling */
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    
+    /* --- NEW --- */
+    /* Flexbox layout to push footer to bottom */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* At least 100% of the viewport height */
+}
+
+/* Main content container */
+main {
+    /* --- NEW --- */
+    /* This makes the main content area grow to fill all available space */
+    flex-grow: 1; 
+
+    /* --- CHANGED --- */
+    /* Removed max-width and margin: auto to allow full width */
+    /* Added responsive horizontal padding (5%) so text doesn't touch the edges */
+    padding: 25px 5%; 
+    
+    background-color: #ffffff;
+    
+    /* --- CHANGED --- */
+    /* Removed border, radius, and shadow as it's no longer a "card" */
+    
+    /* --- ANIMATION: Main content fade-in and slide-up on load --- */
+    animation: fadeInSlideUp 0.8s ease-out forwards;
+}
+
+/* --- ANIMATION: Keyframes for the main content load --- */
+@keyframes fadeInSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header and Navigation */
+header {
+    background-color: #004a99; /* A professional blue */
+    color: #ffffff;
+    padding: 1rem 0;
+    text-align: center;
+    
+    /* --- NEW --- */
+    /* Prevents header from shrinking in the flex layout */
+    flex-shrink: 0; 
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+nav ul li {
+    display: inline;
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    
+    /* --- ANIMATION: Smooth transition for nav link hover --- */
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #ffdd57; /* Adds a nice gold highlight on hover */
+    text-decoration: none; /* Removed underline for a cleaner look */
+}
+
+/* Headings */
+h1, h2 {
+    color: #004a99;
+    
+    /* --- ANIMATION: Subtle slide-in for headings --- */
+    animation: slideInFromLeft 0.6s ease-out forwards;
+    opacity: 0; /* Start hidden, animation will show it */
+    animation-delay: 0.2s; /* Start after main content begins to fade in */
+}
+
+/* --- ANIMATION: Keyframes for heading slide-in --- */
+@keyframes slideInFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+h1 {
+    border-bottom: 2px solid #f4f4f4;
+    padding-bottom: 10px;
+}
+
+/* Profile Photo */
+#profile-photo {
+    max-width: 150px;
+    height: auto;
+    border-radius: 50%; /* Makes the photo circular */
+    float: right;
+    margin-left: 20px;
+    border: 3px solid #ddd;
+
+    /* --- ANIMATION: Smooth transition for hover effect --- */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* --- ANIMATION: Photo grows and gets a shadow on hover --- */
+#profile-photo:hover {
+    transform: scale(1.05); /* Slightly enlarges the photo */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2); /* Adds a "pop" shadow */
+}
+
+/* Table Styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+table, th, td {
+    border: 1px solid #ccc;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #f0f0f0;
+}
+
+/* --- ANIMATION: Table row highlight on hover --- */
+tbody tr {
+    transition: background-color 0.3s ease;
+}
+
+tbody tr:hover {
+    background-color: #f9f9f9; /* Light grey highlight on hover */
+}
+
+/* Form Styling */
+form div {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Ensures padding doesn't affect width */
+
+    /* --- ANIMATION: Smooth transition for form field focus --- */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* --- ANIMATION: Highlight form field when user clicks in it --- */
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+    border-color: #004a99; /* Blue border on focus */
+    box-shadow: 0 0 8px rgba(0,74,153,0.3); /* Faint blue glow */
+    outline: none; /* Remove default browser outline */
+}
+
+button[type="submit"] {
+    background-color: #004a99;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+
+    /* --- ANIMATION: Smooth transition for button hover --- */
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* --- ANIMATION: Button changes color and size on hover --- */
+button[type="submit"]:hover {
+    background-color: #003366;
+    transform: scale(1.03); /* Makes button slightly larger */
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 20px;
+    color: #777;
+    border-top: 1px solid #eee;
+
+    /* --- NEW --- */
+    /* Prevents footer from shrinking in the flex layout */
+    flex-shrink: 0; 
+    
+    /* --- NEW --- */
+    /* Give the footer a background to separate it from the main content */
+    background-color: #ffffff; 
+}
